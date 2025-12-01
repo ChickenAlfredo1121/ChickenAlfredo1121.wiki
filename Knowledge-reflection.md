@@ -119,3 +119,166 @@ I learned a lot throughout this class. At the start I only knew very basic java,
 but the application as well. I now understand how websites are built and have a entry-level understanding of how it all comes together. If I were to leave advice to my past self it would
 be to utilize CodeAcademy to it's fullest. There is so much knowledge there that aided be throughout this class. I would also suggest using the CoPilot in VS Code. I didn't start using it till the end of the semester and it was a big help! What would have helped me at the start of learning web development would be a better base understanding. Having an idea of the overarching makeup of a site with examples would have better lead me to make my own. I learned throughout how to create websites, but towards the end I really got the best grasp and could apply it to what I saw
 on other websites. Once I saw the method that was being used by others I could compare it to my own and improve.
+
+
+## Template for starting up front end app
+
+Html
+````html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sample Web Page</title>
+    <link rel="stylesheet" href="styles/style.css">
+</head>
+<body>
+
+    <!-- Navigation Bar -->
+    <nav>
+        <ul class="nav-list">
+            <li><a href="#">Home</a></li>
+            <li><a href="#">About</a></li>
+            <li><a href="#">Contact</a></li>
+        </ul>
+    </nav>
+
+    <!-- Cards Section -->
+    <section class="cards-container" id="cards-container">
+        <!-- Cards -->
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p>Sample Web Page</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
+````
+
+CSS
+````css
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background-color: #f5f5f5;
+    color: #333;
+}
+
+/* Navigation */
+nav {
+    background-color: #0077cc;
+    padding: 1rem;
+}
+
+.nav-list {
+    display: flex;
+    justify-content: center;
+    list-style: none;
+}
+
+.nav-list li {
+    margin: 0 1rem;
+}
+
+.nav-list a {
+    color: white;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.nav-list a:hover {
+    text-decoration: underline;
+}
+
+/* Cards */
+.cards-container {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    padding: 2rem;
+    gap: 1.5rem;
+}
+
+.card {
+    background-color: white;
+    border-radius: 8px;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+    padding: 1.5rem;
+    width: 250px;
+    text-align: center;
+    transition: transform 0.2s;
+}
+
+/* Footer */
+footer {
+    background-color: #333;
+    color: white;
+    text-align: center;
+    padding: 1rem;
+    margin-top: 2rem;
+}
+````
+
+script
+````javascript
+const jsonDataPath = 'data.json';
+
+// Fetch data from JSON and generate cards dynamically
+fetch(jsonDataPath)
+    .then(response => response.json())
+    .then(data => {
+        const container = document.getElementById('cards-container');
+
+        data.items.forEach(item => {
+            const card = document.createElement('div');
+            card.classList.add('card');
+
+            card.innerHTML = `
+                <h3>${item.title}</h3>
+                <p>${item.description}</p>
+            `;
+
+            container.appendChild(card);
+        });
+    })
+    .catch(error => console.error('Error fetching JSON data:', error));
+
+````
+
+
+````json
+{
+    "items": [
+        {
+            "title": "Card 1",
+            "description": "This is the description for card 1."
+        },
+        {
+            "title": "Card 2",
+            "description": "This is the description for card 2."
+        },
+        {
+            "title": "Card 3",
+            "description": "This is the description for card 3."
+        }
+    ]
+}
+````
+
+
+
+
+
+
+
+
+
